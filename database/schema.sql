@@ -31,12 +31,15 @@ CREATE TABLE "user" (
 
 CREATE TABLE maintenance_request (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id     INTEGER NOT NULL REFERENCES "user"(id),
-    title       TEXT NOT NULL,
-    description TEXT,
-    category    TEXT,
-    status      TEXT NOT NULL DEFAULT 'new'
-                CHECK (status IN ('new', 'in_progress', 'done')),
+    user_id     INTEGER REFERENCES "user"(id),
+    title       VARCHAR(80) NOT NULL,
+    location    VARCHAR(50) NOT NULL,
+    category    VARCHAR(30) NOT NULL,
+    urgency     VARCHAR(10) NOT NULL DEFAULT 'normal'
+                CHECK (urgency IN ('low', 'normal', 'urgent')),
+    description TEXT NOT NULL,
+    status      VARCHAR(20) NOT NULL DEFAULT 'unseen'
+                CHECK (status IN ('unseen', 'reviewed', 'in_progress', 'completed')),
     created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
     resolved_at DATETIME
 );
