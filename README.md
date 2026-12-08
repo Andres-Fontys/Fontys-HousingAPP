@@ -4,7 +4,7 @@
   **Making shared living easier, one household at a time.**
 </p>
 
-![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Python](https://img.shields.io/badge/Python-3.14.7-blue)
 ![Flask](https://img.shields.io/badge/Flask-Framework-black)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-blue)
 ![Status](https://img.shields.io/badge/Project-In%20Development-orange)
