@@ -11,6 +11,11 @@ class User(UserMixin,db.Model):
 class MaintenanceRequest(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)  # empty if nobody is logged in
+    report_type = db.Column(
+    db.String(20),
+    nullable=False,
+    default="maintenance"
+)
     title = db.Column(db.String(80), nullable=False)
     location = db.Column(db.String(50), nullable=False)
     category = db.Column(db.String(30), nullable=False)
